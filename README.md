@@ -1,6 +1,13 @@
 # Spatial Data Science
 
+[![Python checks](https://github.com/sadeghnejad1/Spatial-Data-Science/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sadeghnejad1/Spatial-Data-Science/actions/workflows/ci.yml) [![Releases](https://img.shields.io/github/v/release/sadeghnejad1/Spatial-Data-Science)](https://github.com/sadeghnejad1/Spatial-Data-Science/releases)
+
 Transparent implementations of inverse distance weighting (IDW) and global Moran's I on a small synthetic metric grid.
+
+## Example output
+
+![Actual demonstration output from the bundled synthetic sample](docs/demo.svg)
+
 
 ## Example
 
@@ -10,7 +17,7 @@ Fields: sample ID, x and y in meters in a local fictional Cartesian grid, and un
 
 ## Method scope
 
-Moran's I includes all points and counts each symmetric link twice. The example is descriptive, without a significance test. Pairwise weights use O(n²) time; production workflows should use a spatial index. The optional [PostGIS illustration](examples/postgis.sql) documents geography distance on WGS84 and has not been executed locally. GeoPandas/PostGIS are not required by the runnable core.
+Moran's I includes all points and counts each symmetric link twice. The example is descriptive, without a significance test. Pairwise weights use O(n²) time; production workflows should use a spatial index. The [PostGIS integration example](examples/postgis.sql) runs in a disposable database, tests WGS84 geography distance in meters, intersection semantics, nearest neighbors, validity, and GiST indexes, and rolls back. CI executes it against PostgreSQL 16/PostGIS 3.4; see the workflow status. Run locally against a disposable PostGIS database with `psql -v ON_ERROR_STOP=1 -f examples/postgis.sql`. GeoPandas/PostGIS are not required by the runnable core.
 
 ## Quick start
 
