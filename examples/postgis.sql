@@ -1,0 +1,9 @@
+-- Optional PostGIS illustration; not executed by the Python demo.
+-- Synthetic points are local x/y meters, not EPSG-coded real locations.
+-- Use a declared planar CRS only for genuinely georeferenced data.
+-- Example for real WGS84 longitude/latitude input:
+-- CREATE EXTENSION IF NOT EXISTS postgis;
+-- SELECT ST_DWithin(
+--   ST_SetSRID(ST_MakePoint(10,10),4326)::geography,
+--   ST_SetSRID(ST_MakePoint(10.01,10),4326)::geography, 2000);
+-- Geography distance is meters. Sample coordinates above are illustrative.
